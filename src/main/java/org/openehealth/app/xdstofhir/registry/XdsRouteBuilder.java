@@ -18,7 +18,6 @@ import org.openehealth.app.xdstofhir.registry.register.Iti61Service;
 import org.openehealth.app.xdstofhir.registry.remove.Iti62Service;
 import org.openehealth.ipf.commons.ihe.xds.core.validate.XDSMetaDataException;
 import org.openehealth.ipf.platform.camel.ihe.mllp.PixPdqCamelValidators;
-import org.openehealth.ipf.platform.camel.ihe.xds.XdsCamelValidators;
 import org.springframework.stereotype.Component;
 
 @Component
