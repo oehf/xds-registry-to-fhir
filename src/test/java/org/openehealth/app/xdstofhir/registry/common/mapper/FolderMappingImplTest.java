@@ -18,7 +18,7 @@ import org.openehealth.ipf.commons.ihe.xds.core.SampleData;
 import org.openehealth.ipf.commons.ihe.xds.core.metadata.AssigningAuthority;
 import org.openehealth.ipf.commons.ihe.xds.core.metadata.Folder;
 import org.openehealth.ipf.commons.ihe.xds.core.metadata.Identifiable;
-import org.openehealth.ipf.commons.spring.map.SpringBidiMappingService;
+import org.openehealth.ipf.commons.spring.map.SpringMappings;
 import org.openehealth.ipf.commons.xml.XmlUtils;
 import org.springframework.core.io.ClassPathResource;
 
@@ -28,7 +28,7 @@ class FolderMappingImplTest {
 
     @BeforeEach
     public void setupTestClass() {
-        var mapService = new SpringBidiMappingService();
+        var mapService = new SpringMappings();
         mapService.setMappingResource(new ClassPathResource("META-INF/map/fhir-hl7v2-translation.map"));
         mapService.setMappingResource(new ClassPathResource("META-INF/map/codesystem-fhir-translation.map"));
         var xds2Fhir = new XdsToFhirFolderMapper();
@@ -51,9 +51,9 @@ class FolderMappingImplTest {
         Folder reverseMappedFolder = fireToXds.apply(mappedFhirFolder);
         //ignore lastUpdated field
         reverseMappedFolder.setLastUpdateTime(testFolder.getLastUpdateTime());
-        String transformedFolder = XmlUtils.renderJaxb(JAXBContext.newInstance(Folder.class), reverseMappedFolder,
+        String transformedFolder = XmlUtils.marshal(JAXBContext.newInstance(Folder.class), reverseMappedFolder,
                 true);
-        String originalFolder = XmlUtils.renderJaxb(JAXBContext.newInstance(Folder.class), testFolder,
+        String originalFolder = XmlUtils.marshal(JAXBContext.newInstance(Folder.class), testFolder,
                 true);
         assertEquals(originalFolder, transformedFolder);
     }

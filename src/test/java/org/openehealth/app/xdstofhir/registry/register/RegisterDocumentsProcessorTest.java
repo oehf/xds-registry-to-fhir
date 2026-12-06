@@ -30,7 +30,7 @@ import org.openehealth.ipf.commons.ihe.xds.core.requests.builder.RegisterDocumen
 import org.openehealth.ipf.commons.ihe.xds.core.responses.Status;
 import org.openehealth.ipf.commons.ihe.xds.core.validate.ValidationMessage;
 import org.openehealth.ipf.commons.ihe.xds.core.validate.XDSMetaDataException;
-import org.openehealth.ipf.commons.spring.map.SpringBidiMappingService;
+import org.openehealth.ipf.commons.spring.map.SpringMappings;
 import org.springframework.core.io.ClassPathResource;
 
 class RegisterDocumentsProcessorTest extends AbstractFhirMockserver {
@@ -51,9 +51,10 @@ class RegisterDocumentsProcessorTest extends AbstractFhirMockserver {
         registryConfig.setDefaultHash("0000000000000000000000000000000000000000");
         registryConfig.setRepositoryEndpoint(Maps.of("1.2.3.4", "http://my.doc.retrieve/binary/$documentUniqueId"));
         registryConfig.setUnknownRepositoryId("2.999.1.2.3");
-        var mappingService = new SpringBidiMappingService();
+        var mappingService = new SpringMappings();
         mappingService.setMappingResource(new ClassPathResource("META-INF/map/fhir-hl7v2-translation.map"));
         mappingService.setMappingResource(new ClassPathResource("META-INF/map/codesystem-fhir-translation.map"));
+
         var documentMapper = new XdsToFhirDocumentMapper(registryConfig);
         documentMapper.setFhirMapping(mappingService);
         var submissionSetMapper = new XdsToFhirSubmissionsetMapper();

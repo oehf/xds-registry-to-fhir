@@ -1,6 +1,5 @@
 package org.openehealth.app.xdstofhir.registry.common.mapper;
 
-import ca.uhn.hl7v2.model.v25.datatype.XCN;
 import lombok.RequiredArgsConstructor;
 import org.hl7.fhir.r4.model.Address;
 import org.hl7.fhir.r4.model.*;
@@ -94,7 +93,7 @@ public class XdsToFhirDocumentMapper extends AbstractXdsToFhirMapper
         var practitioner = new Practitioner();
 
         // XCN parser already verifies presence of either name or ID
-        Name<XCN> name = xdsAuthenticator.getName();
+        Name<?> name = xdsAuthenticator.getName();
         if (!name.isEmpty()) {
             practitioner.setName(singletonList(fromName(name)));
         }
@@ -109,8 +108,10 @@ public class XdsToFhirDocumentMapper extends AbstractXdsToFhirMapper
 
     private Patient fromSourcePatientInfo(PatientInfo sourcePatientInfo) {
         var fhirSourcePatient = new Patient();
-        fhirSourcePatient.setGender(AdministrativeGender.fromCode((String) fhirMapping
-                .get(HL7V2FHIR_PATIENT_ADMINISTRATIVE_GENDER, sourcePatientInfo.getGender())));
+        fhirSourcePatient.setGender(AdministrativeGender.fromCode(fhirMapping.map(
+                HL7V2FHIR_PATIENT_ADMINISTRATIVE_GENDER,
+                sourcePatientInfo.getGender(),
+                sourcePatientInfo.getGender())));
         sourcePatientInfo.getNames().forEachRemaining(name -> fhirSourcePatient.addName(fromName(name)));
         if (sourcePatientInfo.getDateOfBirth() != null) {
             DateTimeType birthTimeConverted = fromTimestamp(sourcePatientInfo.getDateOfBirth());

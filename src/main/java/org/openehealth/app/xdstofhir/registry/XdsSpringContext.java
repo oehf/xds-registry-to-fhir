@@ -20,7 +20,7 @@ import org.openehealth.app.xdstofhir.registry.common.MappingSupport;
 import org.openehealth.app.xdstofhir.registry.common.RegistryConfiguration;
 import org.openehealth.app.xdstofhir.registry.common.fhir.MhdFolder;
 import org.openehealth.app.xdstofhir.registry.common.fhir.MhdSubmissionSet;
-import org.openehealth.ipf.commons.spring.map.config.CustomMappings;
+import org.openehealth.ipf.commons.spring.map.SpringMappings;
 import org.springframework.beans.factory.SmartInitializingSingleton;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -69,10 +69,10 @@ public class XdsSpringContext {
     }
 
     @Bean
-    CustomMappings customMapping() {
-        var mapping = new CustomMappings();
-        mapping.setMappingResources(List.of(fhirMappings));
-        return mapping;
+    SpringMappings mappings() {
+        var mappings = new SpringMappings();
+        mappings.setMappingResources(List.of(fhirMappings));
+        return mappings;
     }
     
     @ConditionalOnProperty(prefix="xds.xua", value = "enabled", havingValue = "true")

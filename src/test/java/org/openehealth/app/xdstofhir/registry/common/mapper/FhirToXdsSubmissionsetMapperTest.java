@@ -18,7 +18,7 @@ import org.openehealth.ipf.commons.ihe.xds.core.SampleData;
 import org.openehealth.ipf.commons.ihe.xds.core.metadata.AssigningAuthority;
 import org.openehealth.ipf.commons.ihe.xds.core.metadata.Identifiable;
 import org.openehealth.ipf.commons.ihe.xds.core.metadata.SubmissionSet;
-import org.openehealth.ipf.commons.spring.map.SpringBidiMappingService;
+import org.openehealth.ipf.commons.spring.map.SpringMappings;
 import org.openehealth.ipf.commons.xml.XmlUtils;
 import org.springframework.core.io.ClassPathResource;
 
@@ -28,7 +28,7 @@ class FhirToXdsSubmissionsetMapperTest {
 
     @BeforeEach
     public void setupTestClass() {
-        var mapService = new SpringBidiMappingService();
+        var mapService = new SpringMappings();
         mapService.setMappingResource(new ClassPathResource("META-INF/map/fhir-hl7v2-translation.map"));
         mapService.setMappingResource(new ClassPathResource("META-INF/map/codesystem-fhir-translation.map"));
         var xds2Fhir = new XdsToFhirSubmissionsetMapper();
@@ -51,9 +51,9 @@ class FhirToXdsSubmissionsetMapperTest {
     private void verifyFhirXdsMapping(SubmissionSet testSubmission) throws JAXBException {
         MhdSubmissionSet mappedFhirSubmission = xdsToFire.apply(testSubmission, Collections.emptyList());
         SubmissionSet reverseMappedSubmission = fireToXds.apply(mappedFhirSubmission);
-        String transformedSubmission = XmlUtils.renderJaxb(JAXBContext.newInstance(SubmissionSet.class),
+        String transformedSubmission = XmlUtils.marshal(JAXBContext.newInstance(SubmissionSet.class),
                 reverseMappedSubmission, true);
-        String originalSubmission = XmlUtils.renderJaxb(JAXBContext.newInstance(SubmissionSet.class), testSubmission,
+        String originalSubmission = XmlUtils.marshal(JAXBContext.newInstance(SubmissionSet.class), testSubmission,
                 true);
         assertEquals(originalSubmission, transformedSubmission);
     }

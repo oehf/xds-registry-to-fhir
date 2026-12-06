@@ -7,7 +7,7 @@ import org.openehealth.ipf.commons.ihe.xds.core.metadata.Organization;
 import org.openehealth.ipf.commons.ihe.xds.core.metadata.Person;
 import org.openehealth.ipf.commons.ihe.xds.core.metadata.*;
 import org.openehealth.ipf.commons.ihe.xds.core.validate.OIDValidator;
-import org.openehealth.ipf.commons.map.BidiMappingService;
+import org.openehealth.ipf.commons.map.Mappings;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import lombok.Setter;
@@ -23,7 +23,7 @@ public abstract class AbstractFhirToXdsMapper {
 	
 	@Autowired
 	@Setter
-	protected BidiMappingService fhirMapping;
+	protected Mappings fhirMapping;
 	
     protected Identifiable obtainIndexPatientId(Reference patientRef) {
         var ids = new ArrayList<Identifier>();
@@ -52,8 +52,11 @@ public abstract class AbstractFhirToXdsMapper {
     }
 
     protected Code fromCode(Coding code) {
-        Object object = fhirMapping != null ? fhirMapping.get("fhir2XdsCodesystemMapping", code.getSystem()) : code.getSystem();
-		return new Code(code.getCode(), new LocalizedString(code.getDisplay()), urnDecodedScheme(object.toString()));
+        String object = fhirMapping != null
+                ? fhirMapping.map("fhir2XdsCodesystemMapping", code.getSystem(), code.getSystem())
+                : code.getSystem();
+		return new Code(code.getCode(), new LocalizedString(code.getDisplay()), urnDecodedScheme(object));
+
     }
 
     protected Author fromAuthor(Reference author) {

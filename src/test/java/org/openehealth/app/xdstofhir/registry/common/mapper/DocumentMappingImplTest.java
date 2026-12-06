@@ -24,7 +24,7 @@ import org.openehealth.ipf.commons.ihe.xds.core.metadata.DocumentEntry;
 import org.openehealth.ipf.commons.ihe.xds.core.metadata.Identifiable;
 import org.openehealth.ipf.commons.ihe.xds.core.metadata.Organization;
 import org.openehealth.ipf.commons.ihe.xds.core.validate.XDSMetaDataException;
-import org.openehealth.ipf.commons.spring.map.SpringBidiMappingService;
+import org.openehealth.ipf.commons.spring.map.SpringMappings;
 import org.openehealth.ipf.commons.xml.XmlUtils;
 import org.springframework.core.io.ClassPathResource;
 
@@ -38,7 +38,7 @@ class DocumentMappingImplTest {
         config.setDefaultHash("0000000000000000000000000000000000000000");
         config.setRepositoryEndpoint(Maps.of("1.2.3.4", "http://my.doc.retrieve/binary/$documentUniqueId"));
         config.setUnknownRepositoryId("2.999.1.2.3");
-        var mapService = new SpringBidiMappingService();
+        var mapService = new SpringMappings();
         mapService.setMappingResource(new ClassPathResource("META-INF/map/fhir-hl7v2-translation.map"));
         mapService.setMappingResource(new ClassPathResource("META-INF/map/codesystem-fhir-translation.map"));
         var xdsDocMapper = new XdsToFhirDocumentMapper(config);
@@ -111,9 +111,9 @@ class DocumentMappingImplTest {
     private void verifyFhirXdsMapping(DocumentEntry testDocument) throws JAXBException {
         DocumentReference mappedFhirDocument = xdsToFire.apply(testDocument, Collections.emptyList());
         DocumentEntry reverseMappedDocument = fireToXds.apply(mappedFhirDocument);
-        String transformedDoc = XmlUtils.renderJaxb(JAXBContext.newInstance(DocumentEntry.class), reverseMappedDocument,
+        String transformedDoc = XmlUtils.marshal(JAXBContext.newInstance(DocumentEntry.class), reverseMappedDocument,
                 true);
-        String originalDoc = XmlUtils.renderJaxb(JAXBContext.newInstance(DocumentEntry.class), testDocument,
+        String originalDoc = XmlUtils.marshal(JAXBContext.newInstance(DocumentEntry.class), testDocument,
                 true);
         assertEquals(originalDoc, transformedDoc);
     }

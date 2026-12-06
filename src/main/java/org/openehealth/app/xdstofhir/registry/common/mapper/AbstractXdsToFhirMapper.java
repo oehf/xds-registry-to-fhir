@@ -24,7 +24,7 @@ import org.hl7.fhir.r4.model.Reference;
 import org.hl7.fhir.r4.model.StringType;
 import org.openehealth.app.xdstofhir.registry.common.MappingSupport;
 import org.openehealth.ipf.commons.ihe.xds.core.metadata.*;
-import org.openehealth.ipf.commons.map.BidiMappingService;
+import org.openehealth.ipf.commons.map.Mappings;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import lombok.Setter;
@@ -33,7 +33,7 @@ public abstract class AbstractXdsToFhirMapper {
 	
 	@Autowired
 	@Setter
-	protected BidiMappingService fhirMapping;
+	protected Mappings fhirMapping;
 
     protected Reference patientReferenceFrom(XDSMetaClass xdsObject) {
         var patientReference = new Reference(new IdType(Patient.class.getSimpleName(), xdsObject.getPatientId().getId()));
@@ -74,7 +74,10 @@ public abstract class AbstractXdsToFhirMapper {
     }
 
     protected Coding map(final Code code) {
-        return new Coding(toUrnCoded(fhirMapping.get("xds2FhirCodesystemMapping", code.getSchemeName()).toString()), code.getCode(), code.getDisplayName().getValue());
+        String scheme = fhirMapping != null
+                ? fhirMapping.map("xds2FhirCodesystemMapping", code.getSchemeName(), code.getSchemeName())
+                : code.getSchemeName();
+        return new Coding(toUrnCoded(scheme), code.getCode(), code.getDisplayName().getValue());
     }
 
     protected Reference fromAuthor(final Author author) {
