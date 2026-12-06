@@ -161,13 +161,15 @@
                             <!-- build time configurations-->
                             <BP_JVM_CDS_ENABLED>false</BP_JVM_CDS_ENABLED>
                             <BP_SPRING_AOT_ENABLED>false</BP_SPRING_AOT_ENABLED>
-                            <BP_JVM_TYPE>JRE</BP_JVM_TYPE>
+                            <BP_JVM_TYPE>JDK</BP_JVM_TYPE>
                             <BP_JVM_VERSION>25.*</BP_JVM_VERSION>
+                            <BP_JVM_JLINK_ENABLED>true</BP_JVM_JLINK_ENABLED>
+                            <BP_JVM_JLINK_ARGS>--no-man-pages --no-header-files --compress=zip-6</BP_JVM_JLINK_ARGS>
 
                             <!-- runtime configurations -->
                             <BPL_JVM_THREAD_COUNT>30</BPL_JVM_THREAD_COUNT>
                             <BPL_JVM_HEAD_ROOM>25</BPL_JVM_HEAD_ROOM>
-                            <JAVA_TOOL_OPTIONS>-Xmx128m -Xss256K -XX:ReservedCodeCacheSize=64M -XX:MaxMetaspaceSize=128m -XX:+UseCompactObjectHeaders</JAVA_TOOL_OPTIONS>
+                            <JAVA_TOOL_OPTIONS>-Xmx512m -Xss256K -XX:ReservedCodeCacheSize=64M -XX:MaxMetaspaceSize=128m -XX:+UseCompactObjectHeaders</JAVA_TOOL_OPTIONS>
                         </env>
                     </image>
                 </configuration>
