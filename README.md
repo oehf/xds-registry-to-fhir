@@ -38,7 +38,7 @@ The following were tested so far:
 
 ## Build
 
-Build (requires Maven 3.9 and Java 21)
+Build (requires Maven 3.9 and Java 25)
 
 ```
 mvn clean install

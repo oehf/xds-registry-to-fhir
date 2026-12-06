@@ -15,7 +15,7 @@
     <name>IHE XDS.b Registry to FHIR adapter</name>
     <description>IHE XDS.b Registry using a FHIR server as backend</description>
     <properties>
-        <java.version>21</java.version>
+        <java.version>25</java.version>
         <spring.boot.version>4.1.3</spring.boot.version>
         <ipf.version>6.1.0</ipf.version>
         <camel.version>4.22.3</camel.version>
@@ -162,12 +162,12 @@
                             <BP_JVM_CDS_ENABLED>false</BP_JVM_CDS_ENABLED>
                             <BP_SPRING_AOT_ENABLED>false</BP_SPRING_AOT_ENABLED>
                             <BP_JVM_TYPE>JRE</BP_JVM_TYPE>
-                            <BP_JVM_VERSION>21.*</BP_JVM_VERSION>
+                            <BP_JVM_VERSION>25.*</BP_JVM_VERSION>
 
                             <!-- runtime configurations -->
                             <BPL_JVM_THREAD_COUNT>30</BPL_JVM_THREAD_COUNT>
                             <BPL_JVM_HEAD_ROOM>25</BPL_JVM_HEAD_ROOM>
-                            <JAVA_TOOL_OPTIONS>-Xmx128m -Xss256K -XX:ReservedCodeCacheSize=64M -XX:MaxMetaspaceSize=128m</JAVA_TOOL_OPTIONS>
+                            <JAVA_TOOL_OPTIONS>-Xmx128m -Xss256K -XX:ReservedCodeCacheSize=64M -XX:MaxMetaspaceSize=128m -XX:+UseCompactObjectHeaders</JAVA_TOOL_OPTIONS>
                         </env>
                     </image>
                 </configuration>
