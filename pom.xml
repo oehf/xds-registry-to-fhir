@@ -101,6 +101,7 @@
             <artifactId>ipf-commons-ihe-xds</artifactId>
             <classifier>tests</classifier>
             <version>${ipf.version}</version>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.openehealth.ipf.platform-camel</groupId>
@@ -155,10 +156,14 @@
                         </exclude>
                     </excludes>
                     <image>
+                        <builder>paketobuildpacks/builder-jammy-tiny:latest</builder>
                         <env>
                             <!-- build time configurations-->
-                            <BP_JVM_CDS_ENABLED>true</BP_JVM_CDS_ENABLED>
-                            <BP_SPRING_AOT_ENABLED>true</BP_SPRING_AOT_ENABLED>
+                            <BP_JVM_CDS_ENABLED>false</BP_JVM_CDS_ENABLED>
+                            <BP_SPRING_AOT_ENABLED>false</BP_SPRING_AOT_ENABLED>
+                            <BP_JVM_TYPE>JRE</BP_JVM_TYPE>
+                            <BP_JVM_VERSION>21.*</BP_JVM_VERSION>
+
                             <!-- runtime configurations -->
                             <BPL_JVM_THREAD_COUNT>30</BPL_JVM_THREAD_COUNT>
                             <BPL_JVM_HEAD_ROOM>25</BPL_JVM_HEAD_ROOM>
@@ -174,12 +179,6 @@
                     <execution>
                         <goals>
                             <goal>build-info</goal>
-                        </goals>
-                    </execution>
-                    <execution>
-                        <id>process-aot</id>
-                        <goals>
-                            <goal>process-aot</goal>
                         </goals>
                     </execution>
                 </executions>
